@@ -45,7 +45,7 @@ def generate_content():
 """
 
     payload = {
-        "model": "solar-pro",
+        "model": "solar-pro-4",
         "messages": [
             {
                 "role": "system",
@@ -58,6 +58,8 @@ def generate_content():
     }
 
     response = requests.post(url, headers=headers, json=payload)
+    if not response.ok:
+        print(f"Upstage API Error {response.status_code}: {response.text}")
     response.raise_for_status()
     return json.loads(response.json()['choices'][0]['message']['content'])
 
